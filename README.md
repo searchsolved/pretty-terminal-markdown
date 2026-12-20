@@ -1,0 +1,50 @@
+# claude-pretty-markdown
+
+A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output.
+
+- **Bold text** in pink, so the lead sentence of a reply stands out
+- Headings in yellow
+- Tables with a bold header row, a line under every row and no vertical borders, sized to fit the window
+- Numbered lists with coloured numbers, bullet lists with coloured bullets
+- Inline `code` in cyan
+- A padded grey band around your own prompt
+
+Known limitation: links show as underlined text (with the web address in brackets) and are not clickable.
+
+Code blocks keep Claude Code's own rendering. Only the terminal is changed; the desktop and mobile apps are left alone. If a reply can't be drawn, it falls back to Claude Code's normal display. The stored message, `/copy` and ctrl+o keep the original markdown.
+
+## Install
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin install claude-pretty-markdown --marketplace searchsolved/claude-pretty-markdown
+```
+
+Answer `y` to add the marketplace, then pick a scope (user scope loads it in every session).
+
+From a shell:
+
+```
+claude plugin install claude-pretty-markdown --marketplace searchsolved/claude-pretty-markdown
+```
+
+Needs a Claude Code build with plugin hooks (`ui.render`). Built and tested on 2.1.353.
+
+## Changing the colours
+
+The colours are the `C` block at the top of `hooks/register.tsx`. `PROMPT_BAND` there is the grey of the prompt band; if you see a seam above or below your prompt, set it to your theme's band colour.
+
+## Tip
+
+The mod only colours what's in a reply. Replies that open with a bold sentence and use tables and lists for comparable items get the most out of it. You can ask for that in your `CLAUDE.md`.
+
+## Turning it off
+
+```
+claude plugin disable claude-pretty-markdown
+```
+
+## Licence
+
+MIT
