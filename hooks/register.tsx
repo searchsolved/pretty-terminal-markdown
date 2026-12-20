@@ -3,20 +3,48 @@ import type { Register } from 'claude-code'
 import { parseBlocks, spansWidth, longestWord, width, wrapSpans } from './md'
 import type { Align, Block, Span } from './md'
 
-// Colours, inspired by Codex's terminal output. Change them here.
-const C = {
-  bold: '#f38ba8', // pink, bold and italic text
-  heading: '#f9e2af', // yellow, level 3 and below
-  headingMajor: '#fab387', // peach, levels 1 and 2
+// Colours: Catppuccin Mocha for dark themes, Catppuccin Latte for light ones.
+type Palette = { [k in 'bold' | 'heading' | 'headingMajor' | 'tableHead' | 'ruleStrong' | 'rule' | 'number' | 'bullet' | 'code' | 'link' | 'quote' | 'gutter']: string }
+const DARK: Palette = {
+  bold: '#f38ba8', // bold and italic text
+  heading: '#f9e2af', // level 3 and below
+  headingMajor: '#fab387', // levels 1 and 2
   tableHead: '#f9e2af',
-  ruleStrong: '#3c3f43', // line under a table header (heavier glyph)
-  rule: '#3c3f43', // lines under table rows
-  number: '#a7abed', // "1." in numbered lists
-  bullet: '#94e2d5', // "•" in bullet lists
-  code: '#89dceb', // inline code
+  ruleStrong: '#3c3f43',
+  rule: '#3c3f43',
+  number: '#a7abed',
+  bullet: '#94e2d5',
+  code: '#89dceb',
   link: '#89b4fa',
   quote: '#9399b2',
-  gutter: '#797a7d', // "•" opening a reply
+  gutter: '#797a7d',
+}
+const LIGHT: Palette = {
+  bold: '#d20f39',
+  heading: '#df8e1d',
+  headingMajor: '#fe640b',
+  tableHead: '#8839ef',
+  ruleStrong: '#bcc0cc',
+  rule: '#ccd0da',
+  number: '#7287fd',
+  bullet: '#179299',
+  code: '#04a5e5',
+  link: '#1e66f5',
+  quote: '#7c7f93',
+  gutter: '#8c8fa1',
+}
+let C: Palette = DARK
+let isLight = false
+
+// Follows the /config theme setting; anything with "light" in it gets the light palette.
+async function pickPalette($: { config: { list: () => Promise<{ key: string; value?: unknown }[]> } }) {
+  try {
+    const row = (await $.config.list()).find(r => r.key === 'theme')
+    isLight = typeof row?.value === 'string' && row.value.includes('light')
+  } catch {
+    isLight = false
+  }
+  C = isLight ? LIGHT : DARK
 }
 
 const GUTTER = 2 // the columns the reply bullet takes
@@ -31,6 +59,9 @@ export const register: Register = on => {
   // Pad your prompt's grey band with a blank row above and below, as Codex does.
   on('ui.render', { component: 'UserMessage' }, async ($, e, next) => {
     if (e.surface !== 'terminal' || e.props.origin.kind !== 'composer') return next(e)
+    await pickPalette($)
+    // The padding colour matches the dark theme's band only.
+    if (isLight) return next(e)
     const row = await next(e)
     const { Box, Text } = $.ui.resolve(e)
     const pad = (
@@ -47,8 +78,9 @@ export const register: Register = on => {
     )
   })
 
-  on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
+  on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     if (e.surface !== 'terminal' || e.props.isSummary) return next(e)
+    await pickPalette($)
 
     try {
       const { Box, Text, Markdown } = $.ui.resolve(e)

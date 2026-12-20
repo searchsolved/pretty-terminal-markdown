@@ -1,6 +1,6 @@
 # pretty-terminal-markdown
 
-A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output, using the Catppuccin Mocha colours.
+A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output, using the Catppuccin colours: Mocha on dark themes, Latte on light themes (it follows your `/theme` setting).
 
 - **Bold** and *italic* text in pink, so the lead sentence of a reply stands out
 - Headings with their `#` markers, peach for levels 1 and 2, yellow italic below that
@@ -33,7 +33,7 @@ Needs a Claude Code build with plugin hooks (`ui.render`). Built and tested on 2
 
 ## Changing the colours
 
-The colours are the `C` block at the top of `hooks/register.tsx`. `PROMPT_BAND` there is the grey of the prompt band; if you see a seam above or below your prompt, set it to your theme's band colour.
+The colours are the `DARK` and `LIGHT` blocks at the top of `hooks/register.tsx`. `PROMPT_BAND` there is the grey of the prompt band on dark themes; if you see a seam above or below your prompt, set it to your theme's band colour. On light themes the band is left unpadded.
 
 ## Tip
 
