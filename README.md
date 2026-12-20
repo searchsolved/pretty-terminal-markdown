@@ -2,6 +2,10 @@
 
 A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output, using the Catppuccin colours: Mocha on dark themes, Latte on light themes (it follows your `/theme` setting).
 
+| Without the mod | With the mod |
+|---|---|
+| ![Claude Code default](docs/before-dark.png) | ![With pretty-terminal-markdown](docs/after-dark.png) |
+
 - **Bold** and *italic* text in pink, so the lead sentence of a reply stands out
 - Headings with their `#` markers, peach for levels 1 and 2, yellow italic below that
 - Tables with a bold header row, a line under every row and no vertical borders, sized to fit the window
