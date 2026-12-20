@@ -1,1 +1,1 @@
-{ "name": "claude-pretty-markdown", "owner": { "name": "Lee Foot" }, "plugins": [{ "name": "claude-pretty-markdown", "source": "./" }] }
+{ "name": "pretty-terminal-markdown", "owner": { "name": "Lee Foot" }, "plugins": [{ "name": "pretty-terminal-markdown", "source": "./" }] }

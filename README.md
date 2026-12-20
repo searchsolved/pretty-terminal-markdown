@@ -1,9 +1,9 @@
-# claude-pretty-markdown
+# pretty-terminal-markdown
 
-A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output.
+A Claude Code mod that restyles Claude's replies in the terminal, inspired by the way Codex draws its output, using the Catppuccin Mocha colours.
 
-- **Bold text** in pink, so the lead sentence of a reply stands out
-- Headings in yellow
+- **Bold** and *italic* text in pink, so the lead sentence of a reply stands out
+- Headings with their `#` markers, peach for levels 1 and 2, yellow italic below that
 - Tables with a bold header row, a line under every row and no vertical borders, sized to fit the window
 - Numbered lists with coloured numbers, bullet lists with coloured bullets
 - Inline `code` in cyan
@@ -18,7 +18,7 @@ Code blocks keep Claude Code's own rendering. Only the terminal is changed; the 
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install claude-pretty-markdown --marketplace searchsolved/claude-pretty-markdown
+/plugin install pretty-terminal-markdown --marketplace searchsolved/pretty-terminal-markdown
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope loads it in every session).
@@ -26,7 +26,7 @@ Answer `y` to add the marketplace, then pick a scope (user scope loads it in eve
 From a shell:
 
 ```
-claude plugin install claude-pretty-markdown --marketplace searchsolved/claude-pretty-markdown
+claude plugin install pretty-terminal-markdown --marketplace searchsolved/pretty-terminal-markdown
 ```
 
 Needs a Claude Code build with plugin hooks (`ui.render`). Built and tested on 2.1.353.
@@ -42,7 +42,7 @@ The mod only colours what's in a reply. Replies that open with a bold sentence a
 ## Turning it off
 
 ```
-claude plugin disable claude-pretty-markdown
+claude plugin disable pretty-terminal-markdown
 ```
 
 ## Licence

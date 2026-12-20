@@ -5,17 +5,18 @@ import type { Align, Block, Span } from './md'
 
 // Colours, inspired by Codex's terminal output. Change them here.
 const C = {
-  bold: '#f7768e', // pink lead sentences
-  heading: '#f5d580', // yellow headings
-  tableHead: '#f5d580',
-  ruleStrong: '#5c6370', // line under a table header
-  rule: '#3b404a', // lines under table rows
-  number: '#a5a3f5', // "1." in numbered lists
-  bullet: '#5fd7af', // "•" in bullet lists
-  code: '#7dcfff', // inline code
-  link: '#7aa2f7',
-  quote: '#6b7280',
-  gutter: '#8b8f98', // "•" opening a reply
+  bold: '#f38ba8', // pink, bold and italic text
+  heading: '#f9e2af', // yellow, level 3 and below
+  headingMajor: '#fab387', // peach, levels 1 and 2
+  tableHead: '#f9e2af',
+  ruleStrong: '#3c3f43', // line under a table header (heavier glyph)
+  rule: '#3c3f43', // lines under table rows
+  number: '#a7abed', // "1." in numbered lists
+  bullet: '#94e2d5', // "•" in bullet lists
+  code: '#89dceb', // inline code
+  link: '#89b4fa',
+  quote: '#9399b2',
+  gutter: '#797a7d', // "•" opening a reply
 }
 
 const GUTTER = 2 // the columns the reply bullet takes
@@ -61,7 +62,7 @@ export const register: Register = on => {
           italic={sp.italic}
           strikethrough={sp.strike}
           underline={sp.link && !sp.code ? true : undefined}
-          color={sp.code ? C.code : sp.link ? C.link : sp.bold ? C.bold : undefined}
+          color={sp.code ? C.code : sp.link ? C.link : sp.bold || sp.italic ? C.bold : undefined}
         >
           {sp.text}
         </Text>
@@ -87,9 +88,9 @@ export const register: Register = on => {
           const left = align === 'right' ? gap : align === 'center' ? Math.floor(gap / 2) : 0
           return [{ text: ' '.repeat(CELL_PAD + left) }, ...spans, { text: ' '.repeat(gap - left + CELL_PAD) }]
         }
-        const rule = (color: string) => (
+        const rule = (color: string, heavy = false) => (
           <Text color={color} wrap="truncate-end">
-            {widths.map(w => '─'.repeat(w + CELL_PAD * 2)).join(' '.repeat(COL_GAP))}
+            {widths.map(w => (color === C.ruleStrong && heavy ? '━' : '─').repeat(w + CELL_PAD * 2)).join(' '.repeat(COL_GAP))}
           </Text>
         )
         const row = (cells: Span[][], isHeader: boolean) => {
@@ -124,7 +125,7 @@ export const register: Register = on => {
         return (
           <Box flexDirection="column">
             {row(b.header, true)}
-            {rule(C.ruleStrong)}
+            {rule(C.ruleStrong, true)}
             {b.rows.flatMap(r => [...row(r, false), rule(C.rule)])}
           </Box>
         )
@@ -132,16 +133,19 @@ export const register: Register = on => {
 
       const drawBlock = (b: Block) => {
         switch (b.kind) {
-          case 'heading':
+          case 'heading': {
+            const color = b.level <= 2 ? C.headingMajor : C.heading
             return (
-              <Text bold italic={b.level >= 3} underline={b.level === 1} color={C.heading}>
+              <Text bold italic={b.level >= 3} underline={b.level === 1} color={color}>
+                {'#'.repeat(b.level) + ' '}
                 {b.spans.map(sp => (
-                  <Text italic={sp.italic || b.level >= 3} color={sp.code ? C.code : C.heading}>
+                  <Text italic={sp.italic || b.level >= 3} color={sp.code ? C.code : color}>
                     {sp.text}
                   </Text>
                 ))}
               </Text>
             )
+          }
           case 'para':
             return <Text>{inline(b.spans)}</Text>
           case 'quote':

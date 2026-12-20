@@ -27,7 +27,7 @@ test('a reply draws in the pretty style on the terminal', async ($, on) => {
     return <Text>engine</Text>
   })
   const ui = await $.ui.mount({
-    plugin: 'claude-pretty-markdown',
+    plugin: 'pretty-terminal-markdown',
     component: 'AssistantMessage',
     surface: 'terminal',
     requestId: 'm1',
@@ -39,7 +39,7 @@ test('a reply draws in the pretty style on the terminal', async ($, on) => {
   expect(head).toBeTruthy()
   const rule = await ui.find({ type: 'Text', text: /^─+/ })
   expect(rule).toBeTruthy()
-  const heading = await ui.find({ type: 'Text', text: /^Next steps$/ })
+  const heading = await ui.find({ type: 'Text', text: /Next steps/ })
   expect(heading).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: 'engine' })).toBeFalsy()
   await ui.unmount()
@@ -51,7 +51,7 @@ test('desktop is left to the engine', async ($, on) => {
     return <Text>engine</Text>
   })
   const ui = await $.ui.mount({
-    plugin: 'claude-pretty-markdown',
+    plugin: 'pretty-terminal-markdown',
     component: 'AssistantMessage',
     surface: 'desktop',
     requestId: 'm2',
@@ -67,7 +67,7 @@ test('your prompt gets a padded band on the terminal', async ($, on) => {
     return <Text>engine prompt</Text>
   })
   const ui = await $.ui.mount({
-    plugin: 'claude-pretty-markdown',
+    plugin: 'pretty-terminal-markdown',
     component: 'UserMessage',
     surface: 'terminal',
     requestId: 'u1',
